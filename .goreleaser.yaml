@@ -109,8 +109,6 @@ homebrew_casks:
   - name: yalla
     binaries:
       - yalla
-    url:
-      verified: github.com/JuribaDev/yalla
     repository:
       owner: JuribaDev
       name: homebrew-yalla

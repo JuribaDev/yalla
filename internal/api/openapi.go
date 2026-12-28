@@ -31,4 +31,4 @@ var EmbeddedSpec []byte
 // public version handle of the registry: bumping the spec is a public-API
 // change and must be reflected in this constant, in ralph/prd.json's
 // sourceApi.sha256 field, and in the registry test that locks the digest.
-const EmbeddedSpecSHA256 = "6123f5d874d169f83ffdcc8b821fc848c96095084aa5b9a68eb8e94759d8fed2"
+const EmbeddedSpecSHA256 = "f597f2fa96d0a2ff331265594f48730e2b2cfcfe853e0478b7ab0857aa63dd40"

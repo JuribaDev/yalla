@@ -7,7 +7,7 @@
     "openapi": "3.1.0",
     "title": "Dokploy API",
     "version": "1.0.0",
-    "sha256": "6123f5d874d169f83ffdcc8b821fc848c96095084aa5b9a68eb8e94759d8fed2",
+    "sha256": "f597f2fa96d0a2ff331265594f48730e2b2cfcfe853e0478b7ab0857aa63dd40",
     "pathCount": 455,
     "operationCount": 455
   },
@@ -240,7 +240,7 @@
       "type": "foundation",
       "priority": 1,
       "passes": true,
-      "notes": "OpenAPI sha256: 6123f5d874d169f83ffdcc8b821fc848c96095084aa5b9a68eb8e94759d8fed2"
+      "notes": "OpenAPI sha256: f597f2fa96d0a2ff331265594f48730e2b2cfcfe853e0478b7ab0857aa63dd40"
     },
     {
       "id": "US-0005",
@@ -19302,10 +19302,10 @@
     },
     {
       "id": "API-0426",
-      "title": "Cover application-dropDeployment (POST /drop-deployment)",
+      "title": "Cover application-dropDeployment (POST /application.dropDeployment)",
       "description": "Expose Dokploy API operation application-dropDeployment through Yalla with agent-safe behavior.",
       "acceptanceCriteria": [
-        "Operation application-dropDeployment is present in the OpenAPI registry with method POST, path /drop-deployment, and tag untagged.",
+        "Operation application-dropDeployment is present in the OpenAPI registry with method POST, path /application.dropDeployment, and tag untagged.",
         "Raw API command works: yalla api call application-dropDeployment --input request.json --json.",
         "Schema command works: yalla schema get application-dropDeployment --json.",
         "Inputs support JSON file input and machine-provided arguments without prompts when --no-input is set.",
@@ -19321,7 +19321,7 @@
         "tag": "untagged",
         "operationId": "application-dropDeployment",
         "method": "POST",
-        "path": "/drop-deployment",
+        "path": "/application.dropDeployment",
         "summary": "",
         "parameters": [],
         "requestBody": {

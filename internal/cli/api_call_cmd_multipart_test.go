@@ -122,7 +122,9 @@ func TestAPICall_Multipart_Success(t *testing.T) {
 	if seenMethod != http.MethodPost {
 		t.Errorf("method = %q, want POST", seenMethod)
 	}
-	if wantPath := coverageWirePath("/drop-deployment"); seenPath != wantPath {
+	// Literal on purpose: deriving it from the registry would hide a wrong
+	// path in the embedded spec, which is how the 404 shipped.
+	if wantPath := "/api/application.dropDeployment"; seenPath != wantPath {
 		t.Errorf("path = %q, want %q", seenPath, wantPath)
 	}
 	if !strings.HasPrefix(seenContentType, "multipart/form-data; boundary=") {
@@ -223,6 +225,9 @@ func TestAPICall_Multipart_DryRun_RedactsFileAndToken(t *testing.T) {
 	}
 	if err := json.Unmarshal([]byte(stdout), &env); err != nil {
 		t.Fatalf("decode: %v; raw=%q", err, stdout)
+	}
+	if want := "https://dokploy.example.com/api/application.dropDeployment"; env.Data.URL != want {
+		t.Errorf("dry-run URL = %q, want %q", env.Data.URL, want)
 	}
 	wantCT := "multipart/form-data; boundary=" + api.DefaultDryRunMultipartBoundary
 	if env.Data.ContentType != wantCT {

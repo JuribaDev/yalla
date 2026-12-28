@@ -47904,7 +47904,7 @@ var coveredAPIOperations = []apiCoverageCase{
 		StoryID:     "API-0426",
 		OperationID: "application-dropDeployment",
 		Method:      http.MethodPost,
-		Path:        "/drop-deployment",
+		Path:        "/application.dropDeployment",
 		// The PRD records this operation under the **untagged** bucket
 		// (the Dokploy spec attaches no `tags` array to the operation,
 		// so the registry's empty-tag invariant kicks in and stores
@@ -47923,7 +47923,7 @@ var coveredAPIOperations = []apiCoverageCase{
 		//
 		// **Spec re-verified per the API-0345..API-0444
 		// forward-reference lesson** against
-		// `internal/api/data/openapi.json > /drop-deployment > post`:
+		// `internal/api/data/openapi.json > /application.dropDeployment > post`:
 		// a **POST** with `requestBody.required: true` and a single
 		// declared content type — **`multipart/form-data`** — making
 		// this the **only `multipart/form-data` operation in the entire
