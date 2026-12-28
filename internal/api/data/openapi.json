@@ -5660,7 +5660,7 @@
         }
       }
     },
-    "/drop-deployment": {
+    "/application.dropDeployment": {
       "post": {
         "operationId": "application-dropDeployment",
         "security": [

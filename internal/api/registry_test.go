@@ -184,6 +184,27 @@ func TestDefault_OperationIDsAreUniqueAndSorted(t *testing.T) {
 	}
 }
 
+// TestDefault_PathsMatchOperationIDs guards the route of every operation.
+// Dokploy serves each procedure at `/<router>.<procedure>` and names it
+// `<router>-<procedure>`, so a path that disagrees with its operationId is
+// a route the server answers with 404. application-dropDeployment shipped
+// that way, as `/drop-deployment`.
+func TestDefault_PathsMatchOperationIDs(t *testing.T) {
+	// yalla's own alias for docker.composeDown; it is not a Dokploy name.
+	exceptions := map[string]string{
+		"docker-compose-down": "/docker.composeDown",
+	}
+	for _, op := range Default().Operations() {
+		want, ok := exceptions[op.OperationID]
+		if !ok {
+			want = "/" + strings.Replace(op.OperationID, "-", ".", 1)
+		}
+		if op.Path != want {
+			t.Errorf("%s: path = %q, want %q", op.OperationID, op.Path, want)
+		}
+	}
+}
+
 // canonicalOperations is a deterministic sample of operationIds that MUST
 // remain present. The sample covers high-traffic surfaces (application,
 // project, deployment), every database family (mysql/postgres/redis/mongo/
